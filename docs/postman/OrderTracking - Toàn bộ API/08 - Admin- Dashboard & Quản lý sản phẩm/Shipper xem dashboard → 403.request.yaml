@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/admin/dashboard/stats"
+method: GET
+auth:
+  type: basic
+  credentials:
+    username: "{{shipperUser}}"
+    password: "{{shipperPass}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("HTTP 403", () => pm.response.to.have.status(403));
+    language: text/javascript
+order: 5000

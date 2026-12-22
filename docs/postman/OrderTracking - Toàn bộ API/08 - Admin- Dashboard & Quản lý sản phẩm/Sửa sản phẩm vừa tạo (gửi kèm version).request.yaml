@@ -1,0 +1,27 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/admin/products/{{newProductId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Sản phẩm tạo từ Postman (đã sửa)",
+      "sku": "{{newSku}}",
+      "categoryId": "{{categoryId}}",
+      "price": 249000,
+      "stock": 40,
+      "description": "Đã sửa giá",
+      "version": "{{newProductVersion}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      const data = body.data;
+      pm.test("version tăng 1", () => pm.expect(data.version).to.eql(Number(pm.collectionVariables.get("newProductVersion")) + 1));
+    language: text/javascript
+order: 10000

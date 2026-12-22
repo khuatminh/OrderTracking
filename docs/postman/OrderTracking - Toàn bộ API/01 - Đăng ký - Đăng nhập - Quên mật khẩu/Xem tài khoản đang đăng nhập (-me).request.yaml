@@ -1,0 +1,19 @@
+$kind: http-request
+name: Xem tài khoản đang đăng nhập (/me)
+description: ""
+url: "{{baseUrl}}/api/auth/me"
+method: GET
+auth:
+  type: basic
+  credentials:
+    username: "{{customerUser}}"
+    password: "{{customerPass}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      const data = body.data;
+      pm.test("Đúng username", () => pm.expect(data.username).to.eql(pm.collectionVariables.get("customerUser")));
+    language: text/javascript
+order: 11000

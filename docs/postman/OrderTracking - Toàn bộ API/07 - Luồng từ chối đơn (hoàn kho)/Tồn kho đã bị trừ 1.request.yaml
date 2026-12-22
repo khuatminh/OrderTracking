@@ -1,0 +1,18 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/admin/products/{{productId}}"
+method: GET
+auth:
+  type: basic
+  credentials:
+    username: "{{adminUser}}"
+    password: "{{adminPass}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+
+      const s = pm.response.json().data.variants.find(v => v.id === pm.collectionVariables.get("variantId")).stock;
+      pm.test("Tồn kho = trước - 1", () => pm.expect(s).to.eql(Number(pm.collectionVariables.get("stockBefore")) - 1));
+    language: text/javascript
+order: 4000

@@ -1,0 +1,13 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/orders/{{orderId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      const data = body.data;
+      pm.test("DELIVERED", () => pm.expect(data.status).to.eql("DELIVERED"));
+    language: text/javascript
+order: 2000

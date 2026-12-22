@@ -1,0 +1,15 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/shipper/orders/{{orderId}}/pickup"
+method: POST
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 201", () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      const data = body.data;
+
+      pm.test("Kiện PICKED_UP, đơn SHIPPING", () => { pm.expect(data.status).to.eql("PICKED_UP"); pm.expect(data.orderStatus).to.eql("SHIPPING"); });
+      pm.collectionVariables.set("shipmentId", data.id);
+    language: text/javascript
+order: 2000

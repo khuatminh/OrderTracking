@@ -1,0 +1,17 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/admin/products/{{productId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      const data = body.data;
+
+      const v = data.variants.slice().sort((a, b) => b.stock - a.stock)[0];
+      pm.test("Biến thể còn ít nhất 3 cái", () => pm.expect(v.stock).to.be.at.least(3));
+      pm.collectionVariables.set("variantId", v.id);
+      console.log("Chọn biến thể:", v.sku, v.id, "tồn kho", v.stock);
+    language: text/javascript
+order: 2000

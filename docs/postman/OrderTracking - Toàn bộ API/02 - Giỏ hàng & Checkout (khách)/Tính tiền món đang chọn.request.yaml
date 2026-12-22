@@ -1,0 +1,28 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/cart/calculate"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "itemIds": [
+        "{{cartItemId}}"
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      const data = body.data;
+
+      pm.test("Chỉ tính 1 dòng, cho phép checkout", () => {
+        pm.expect(data.items.length).to.eql(1);
+        pm.expect(data.canCheckout).to.eql(true);
+      });
+      pm.test("Tổng = tạm tính - giảm giá + ship", () => pm.expect(data.totalAmount).to.eql(data.subtotalAmount - data.discountAmount + data.shippingFee));
+    language: text/javascript
+order: 7000

@@ -1,0 +1,20 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/cart/items"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "productVariantId": "khong-ton-tai",
+      "quantity": 1
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 404", () => pm.response.to.have.status(404));
+      pm.test("meta.code = 404007", () => pm.expect(pm.response.json().meta.code).to.eql(404007));
+    language: text/javascript
+order: 6000

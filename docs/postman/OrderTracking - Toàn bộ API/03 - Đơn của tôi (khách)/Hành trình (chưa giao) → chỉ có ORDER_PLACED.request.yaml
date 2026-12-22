@@ -1,0 +1,15 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/orders/{{orderId}}/tracking"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      const data = body.data;
+
+      pm.test("Chưa có vận đơn", () => pm.expect(data.trackingNumber).to.be.oneOf([null, undefined]));
+      pm.test("Timeline = [ORDER_PLACED]", () => pm.expect(data.timeline.map(e => e.status)).to.eql(["ORDER_PLACED"]));
+    language: text/javascript
+order: 3000

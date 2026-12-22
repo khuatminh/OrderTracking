@@ -1,0 +1,10 @@
+$kind: collection
+description: Basic {{adminUser}}.
+auth:
+  - id: 367e1959-457c-4f42-8a9c-ef1d4f38656e
+    type: basic
+    name: basic auth
+    credentials:
+      username: "{{adminUser}}"
+      password: "{{adminPass}}"
+order: 5000

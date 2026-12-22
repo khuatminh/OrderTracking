@@ -1,0 +1,23 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Yếu",
+      "email": "weak@example.com",
+      "phone": "0999999998",
+      "dob": "2000-01-01",
+      "password": "abc"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 400", () => pm.response.to.have.status(400));
+      pm.test("Lỗi ở field password", () => pm.expect(pm.response.json().meta.errors[0].field).to.eql("password"));
+    language: text/javascript
+order: 3000

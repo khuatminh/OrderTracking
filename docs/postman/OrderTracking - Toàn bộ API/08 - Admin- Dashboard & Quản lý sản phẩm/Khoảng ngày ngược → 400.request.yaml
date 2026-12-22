@@ -1,0 +1,11 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/admin/dashboard/stats?from=2026-11-30&to=2026-11-01"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 400", () => pm.response.to.have.status(400));
+      pm.test("meta.code = 400006", () => pm.expect(pm.response.json().meta.code).to.eql(400006));
+    language: text/javascript
+order: 4000

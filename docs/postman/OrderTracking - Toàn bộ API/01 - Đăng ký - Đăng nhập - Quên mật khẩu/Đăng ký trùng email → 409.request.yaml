@@ -1,0 +1,23 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Trùng",
+      "email": "{{newEmail}}",
+      "phone": "0999999999",
+      "dob": "2000-01-01",
+      "password": "Secret123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 409", () => pm.response.to.have.status(409));
+      pm.test("meta.code = 409008", () => pm.expect(pm.response.json().meta.code).to.eql(409008));
+    language: text/javascript
+order: 2000

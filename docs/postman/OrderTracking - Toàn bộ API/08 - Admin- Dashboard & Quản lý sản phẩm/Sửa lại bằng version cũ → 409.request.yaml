@@ -1,0 +1,24 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/admin/products/{{newProductId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Sửa trễ",
+      "sku": "{{newSku}}",
+      "categoryId": "{{categoryId}}",
+      "price": 1,
+      "stock": 1,
+      "version": "{{newProductVersion}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 409", () => pm.response.to.have.status(409));
+      pm.test("meta.code = 409004", () => pm.expect(pm.response.json().meta.code).to.eql(409004));
+    language: text/javascript
+order: 11000

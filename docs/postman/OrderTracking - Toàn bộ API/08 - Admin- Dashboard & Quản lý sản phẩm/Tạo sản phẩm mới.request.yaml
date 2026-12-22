@@ -1,0 +1,32 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/admin/products"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Sản phẩm tạo từ Postman",
+      "sku": "{{newSku}}",
+      "categoryId": "{{categoryId}}",
+      "price": 199000,
+      "stock": 50,
+      "description": "Tạo để thử API",
+      "thumbnail": "https://picsum.photos/seed/postman/600/600"
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.set("newSku", "PM-" + Date.now());
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 201", () => pm.response.to.have.status(201));
+      const body = pm.response.json();
+      const data = body.data;
+
+      pm.collectionVariables.set("newProductId", data.id);
+      pm.collectionVariables.set("newProductVersion", data.version);
+    language: text/javascript
+order: 9000

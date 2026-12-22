@@ -1,0 +1,24 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/shipper/shipments/{{shipmentId}}/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "IN_TRANSIT"
+    }
+auth:
+  type: basic
+  credentials:
+    username: "{{shipper2User}}"
+    password: "{{shipperPass}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 404", () => pm.response.to.have.status(404));
+      pm.test("meta.code = 404006", () => pm.expect(pm.response.json().meta.code).to.eql(404006));
+    language: text/javascript
+order: 5000

@@ -1,0 +1,23 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "login": "{{customerUser}}@example.com",
+      "password": "{{customerPass}}",
+      "role": "USER"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      const data = body.data;
+      pm.test("Trả username để dùng Basic Auth", () => pm.expect(data.username).to.eql(pm.collectionVariables.get("customerUser")));
+    language: text/javascript
+order: 5000

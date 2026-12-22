@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: OrderTracking
+  config:
+    # File cấu hình riêng của máy (không commit), ví dụ mật khẩu DB.
+    import: optional:file:./application-local.yaml
+  jpa:
+    show-sql: ${SHOW_SQL:false}
+    open-in-view: false
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/shop_db}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 12MB
+  # Gửi email thật: đặt SPRING_MAIL_HOST, SPRING_MAIL_PORT, SPRING_MAIL_USERNAME, SPRING_MAIL_PASSWORD.
+server:
+  port: ${SERVER_PORT:8081}
+app:
+  upload-dir: ${APP_UPLOAD_DIR:uploads}
+  password-reset:
+    expiration-minutes: 15
+  payment:
+    webhook-secret: ${PAYMENT_WEBHOOK_SECRET:}
+  mail:
+    from: ${MAIL_FROM:no-reply@localhost}

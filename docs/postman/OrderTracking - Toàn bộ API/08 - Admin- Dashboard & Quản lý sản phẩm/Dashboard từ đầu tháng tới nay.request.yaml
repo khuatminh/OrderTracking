@@ -1,0 +1,15 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/admin/dashboard/stats"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      const data = body.data;
+
+      pm.test("Đủ mọi trạng thái", () => pm.expect(data.ordersByStatus).to.include.keys("PENDING", "CONFIRMED", "SHIPPING", "DELIVERED", "REJECTED", "CANCELLED"));
+      pm.test("Tổng % carrier ~ 100", () => { if (data.carriers.length) { const sum = data.carriers.reduce((a, c) => a + Number(c.percent), 0); pm.expect(sum).to.be.within(99.5, 100.5); } });
+    language: text/javascript
+order: 1000

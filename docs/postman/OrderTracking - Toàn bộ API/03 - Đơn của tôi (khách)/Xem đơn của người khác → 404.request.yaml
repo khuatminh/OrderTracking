@@ -1,0 +1,11 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/orders/{{otherOrderId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 404", () => pm.response.to.have.status(404));
+      pm.test("meta.code = 404003", () => pm.expect(pm.response.json().meta.code).to.eql(404003));
+    language: text/javascript
+order: 4000

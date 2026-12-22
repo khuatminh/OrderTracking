@@ -1,0 +1,19 @@
+$kind: http-request
+name: "Cập nhật: tới trung tâm phân loại"
+description: ""
+url: "{{baseUrl}}/api/shipper/shipments/{{shipmentId}}/status"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "status": "AT_SORT_FACILITY",
+      "location": "Trung tâm phân loại Tân Bình"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("HTTP 200", () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 7000

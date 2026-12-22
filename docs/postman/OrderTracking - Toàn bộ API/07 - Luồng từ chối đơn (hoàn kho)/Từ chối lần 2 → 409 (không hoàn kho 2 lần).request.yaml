@@ -1,0 +1,16 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/admin/orders/{{rejectOrderId}}/reject"
+method: PATCH
+auth:
+  type: basic
+  credentials:
+    username: "{{adminUser}}"
+    password: "{{adminPass}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 409", () => pm.response.to.have.status(409));
+      pm.test("meta.code = 409005", () => pm.expect(pm.response.json().meta.code).to.eql(409005));
+    language: text/javascript
+order: 7000

@@ -1,0 +1,20 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "login": "khong-ton-tai@example.com",
+      "password": "Secret123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 401", () => pm.response.to.have.status(401));
+      pm.test("Cùng thông báo với sai mật khẩu", () => pm.expect(pm.response.json().meta.message).to.eql("Sai tài khoản hoặc mật khẩu"));
+    language: text/javascript
+order: 9000

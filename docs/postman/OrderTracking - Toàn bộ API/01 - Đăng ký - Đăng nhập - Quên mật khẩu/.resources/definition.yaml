@@ -1,0 +1,8 @@
+$kind: collection
+name: 01 - Đăng ký / Đăng nhập / Quên mật khẩu
+description: 4 API công khai (không cần đăng nhập) + /me. Các request trong folder này để No Auth.
+auth:
+  - id: ""
+    type: noauth
+    name: No Auth
+order: 2000

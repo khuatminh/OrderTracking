@@ -1,0 +1,13 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/shipper/orders/pending"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      const data = body.data;
+      pm.test("Có đơn vừa xác nhận", () => pm.expect(data.map(o => o.orderId)).to.include(pm.collectionVariables.get("orderId")));
+    language: text/javascript
+order: 1000

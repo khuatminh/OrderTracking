@@ -1,0 +1,86 @@
+-- Dữ liệu mẫu cho màn hình Quản lý sản phẩm (CMS) & Tồn kho.
+-- 5 danh mục, 16 sản phẩm (1 sản phẩm đã xóa mềm), 18 biến thể, 18 dòng tồn kho, 3 ảnh phụ.
+-- Có đủ các trường hợp: còn hàng, sắp hết (1-10), hết hàng, nhiều biến thể, nhiều dòng tồn kho,
+-- chưa có dòng tồn kho nào, và sản phẩm đã xóa mềm.
+-- Chạy lại an toàn: bản ghi đã có (trùng id hoặc trùng sku) được giữ nguyên, không ghi đè.
+USE shop_db;
+SET NAMES utf8mb4;
+START TRANSACTION;
+
+INSERT INTO categories (id, name, description, created_at, created_by, updated_at, updated_by, deleted) VALUES
+  ('80000000-0000-4000-8000-000000000101', 'Giày dép', 'Giày thể thao và giày thời trang', TIMESTAMPADD(DAY, -30, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -30, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000102', 'Điện tử dân dụng', 'Tai nghe, loa, phụ kiện máy tính', TIMESTAMPADD(DAY, -30, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -30, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000103', 'Thời trang cao cấp', 'Đồng hồ, ví da, kính mát', TIMESTAMPADD(DAY, -30, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -30, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000104', 'Văn phòng phẩm', 'Sổ tay, bút ký, cặp tài liệu', TIMESTAMPADD(DAY, -30, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -30, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000105', 'Phụ kiện thể thao', 'Dụng cụ tập luyện và phụ kiện', TIMESTAMPADD(DAY, -30, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -30, NOW()), 'admin_demo', 0)
+ON DUPLICATE KEY UPDATE id = id;
+
+INSERT INTO products (id, name, description, category_id, product_thumb, created_at, created_by, updated_at, updated_by, deleted) VALUES
+  ('80000000-0000-4000-8000-000000000201', 'Nike Air Max Velocity', 'Dòng giày thể thao mới nhất 2024 với công nghệ đệm khí Air Max cải tiến, êm ái cho vận động hằng ngày.', '80000000-0000-4000-8000-000000000101', 'https://placehold.co/400x400?text=Nike', TIMESTAMPADD(DAY, -1, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -1, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000202', 'Sony WH-1000XM5', 'Tai nghe chống ồn chủ động, pin 30 giờ.', '80000000-0000-4000-8000-000000000102', 'https://placehold.co/400x400?text=Sony', TIMESTAMPADD(DAY, -2, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -2, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000203', 'Nordic Minimal Watch', 'Đồng hồ tối giản phong cách Bắc Âu, dây kim loại.', '80000000-0000-4000-8000-000000000103', 'https://placehold.co/400x400?text=Watch', TIMESTAMPADD(DAY, -3, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -3, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000204', 'Executive Leather Folio', 'Cặp tài liệu da bò thật cho dân văn phòng.', '80000000-0000-4000-8000-000000000104', 'https://placehold.co/400x400?text=Folio', TIMESTAMPADD(DAY, -4, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -4, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000205', 'Adidas Ultraboost Light', 'Giày chạy bộ siêu nhẹ, đế Boost.', '80000000-0000-4000-8000-000000000101', 'https://placehold.co/400x400?text=Adidas', TIMESTAMPADD(DAY, -5, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -5, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000206', 'Bàn phím cơ Keychron K8', 'Bàn phím cơ không dây, layout TKL. Hàng nằm ở 2 kho.', '80000000-0000-4000-8000-000000000102', 'https://placehold.co/400x400?text=Keychron', TIMESTAMPADD(DAY, -6, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -6, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000207', 'Chuột Logitech MX Master 3S', 'Chuột công thái học, cuộn siêu nhanh.', '80000000-0000-4000-8000-000000000102', 'https://placehold.co/400x400?text=MX+Master', TIMESTAMPADD(DAY, -7, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -7, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000208', 'Ví da Montblanc Meisterstück', 'Ví da cao cấp 6 ngăn thẻ.', '80000000-0000-4000-8000-000000000103', 'https://placehold.co/400x400?text=Montblanc', TIMESTAMPADD(DAY, -8, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -8, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000209', 'Sổ tay Moleskine Classic A5', 'Sổ bìa cứng, giấy kẻ ngang.', '80000000-0000-4000-8000-000000000104', 'https://placehold.co/400x400?text=Moleskine', TIMESTAMPADD(DAY, -9, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -9, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000210', 'Bút ký Parker Jotter', 'Bút bi kim loại, mực xanh.', '80000000-0000-4000-8000-000000000104', 'https://placehold.co/400x400?text=Parker', TIMESTAMPADD(DAY, -10, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -10, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000211', 'Bình giữ nhiệt Lock&Lock 500ml', 'Giữ nóng 12 giờ, giữ lạnh 24 giờ.', '80000000-0000-4000-8000-000000000105', 'https://placehold.co/400x400?text=LocknLock', TIMESTAMPADD(DAY, -11, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -11, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000212', 'Thảm tập yoga TPE 6mm', 'Thảm chống trượt hai mặt.', '80000000-0000-4000-8000-000000000105', 'https://placehold.co/400x400?text=Yoga', TIMESTAMPADD(DAY, -12, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -12, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000213', 'Găng tay tập gym Nike', 'Găng tay hở ngón, đệm lòng bàn tay.', '80000000-0000-4000-8000-000000000105', 'https://placehold.co/400x400?text=Gloves', TIMESTAMPADD(DAY, -13, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -13, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000214', 'Loa Bluetooth JBL Flip 6', 'Loa chống nước IP67. Chưa nhập kho (chưa có dòng tồn kho).', '80000000-0000-4000-8000-000000000102', 'https://placehold.co/400x400?text=JBL', TIMESTAMPADD(DAY, -14, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -14, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000215', 'Giày Converse Chuck 70', 'Giày cổ cao canvas kinh điển.', '80000000-0000-4000-8000-000000000101', 'https://placehold.co/400x400?text=Converse', TIMESTAMPADD(DAY, -15, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -15, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000216', 'Kính mát Ray-Ban Aviator', 'Sản phẩm đã ngừng kinh doanh (xóa mềm), không được hiện trên CMS.', '80000000-0000-4000-8000-000000000103', 'https://placehold.co/400x400?text=RayBan', TIMESTAMPADD(DAY, -16, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -16, NOW()), 'admin_demo', 1)
+ON DUPLICATE KEY UPDATE id = id;
+
+-- sku có UNIQUE index: trùng id hoặc trùng sku đều được bỏ qua.
+INSERT INTO product_variants (id, product_id, name, sku, price, color, size, created_at, created_by, updated_at, updated_by, deleted) VALUES
+  ('80000000-0000-4000-8000-000000000301', '80000000-0000-4000-8000-000000000201', 'Đỏ - 42', 'NK-AM-2024-RD', 2450000, 'Đỏ', '42', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -1, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -1, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000302', '80000000-0000-4000-8000-000000000202', 'Đen', 'SNY-HDP-XM5-BLK', 8900000, 'Đen', NULL, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -2, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -2, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000303', '80000000-0000-4000-8000-000000000203', 'Bạc - 42mm', 'WTC-NRD-SIL-42', 1200000, 'Bạc', '42mm', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -3, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -3, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000304', '80000000-0000-4000-8000-000000000204', 'Nâu', 'OFC-LTR-FOL-BRN', 850000, 'Nâu', NULL, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -4, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -4, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000305', '80000000-0000-4000-8000-000000000205', 'Trắng - 40', 'ADS-UBL-WHT-40', 4200000, 'Trắng', '40', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -5, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -5, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000306', '80000000-0000-4000-8000-000000000205', 'Trắng - 42', 'ADS-UBL-WHT-42', 4200000, 'Trắng', '42', TIMESTAMPADD(MINUTE, 1, TIMESTAMPADD(DAY, -5, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 1, TIMESTAMPADD(DAY, -5, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000307', '80000000-0000-4000-8000-000000000206', 'Brown switch', 'KEY-K8-BRN', 2190000, NULL, NULL, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -6, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -6, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000308', '80000000-0000-4000-8000-000000000207', 'Graphite', 'LOG-MX3S-GRP', 2490000, 'Xám', NULL, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -7, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -7, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000309', '80000000-0000-4000-8000-000000000208', 'Đen', 'MTB-MST-WLT-BLK', 9800000, 'Đen', NULL, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -8, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -8, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000310', '80000000-0000-4000-8000-000000000209', 'Đen - A5', 'MLS-CLS-A5-BLK', 420000, 'Đen', 'A5', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -9, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -9, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000311', '80000000-0000-4000-8000-000000000210', 'Thép', 'PRK-JOT-STL', 350000, 'Bạc', NULL, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -10, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -10, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000312', '80000000-0000-4000-8000-000000000211', 'Xanh - 500ml', 'LNL-BTL-500-BLU', 290000, 'Xanh', '500ml', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -11, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -11, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000313', '80000000-0000-4000-8000-000000000212', 'Tím', 'YGA-TPE-6MM-PUR', 450000, 'Tím', '6mm', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -12, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -12, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000314', '80000000-0000-4000-8000-000000000213', 'Size M', 'NK-GLV-GYM-M', 390000, 'Đen', 'M', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -13, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -13, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000315', '80000000-0000-4000-8000-000000000213', 'Size L', 'NK-GLV-GYM-L', 390000, 'Đen', 'L', TIMESTAMPADD(MINUTE, 1, TIMESTAMPADD(DAY, -13, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 1, TIMESTAMPADD(DAY, -13, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000316', '80000000-0000-4000-8000-000000000214', 'Xanh dương', 'JBL-FLIP6-BLU', 2990000, 'Xanh dương', NULL, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -14, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -14, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000317', '80000000-0000-4000-8000-000000000215', 'Đen - 41', 'CNV-C70-BLK-41', 1850000, 'Đen', '41', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -15, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -15, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000318', '80000000-0000-4000-8000-000000000216', 'Gọng vàng', 'RB-AVI-GLD', 4500000, 'Vàng', NULL, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -16, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -16, NOW())), 'admin_demo', 1)
+ON DUPLICATE KEY UPDATE id = id;
+
+INSERT INTO inventory (id, product_variant_id, quantity_in_stock, created_at, created_by, updated_at, updated_by, deleted) VALUES
+  ('80000000-0000-4000-8000-000000000401', '80000000-0000-4000-8000-000000000301', 124, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -1, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -1, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000402', '80000000-0000-4000-8000-000000000302', 8, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -2, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -2, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000403', '80000000-0000-4000-8000-000000000303', 0, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -3, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -3, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000404', '80000000-0000-4000-8000-000000000304', 450, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -4, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -4, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000405', '80000000-0000-4000-8000-000000000305', 5, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -5, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -5, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000406', '80000000-0000-4000-8000-000000000306', 3, TIMESTAMPADD(MINUTE, 1, TIMESTAMPADD(DAY, -5, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 1, TIMESTAMPADD(DAY, -5, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000407', '80000000-0000-4000-8000-000000000307', 30, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -6, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -6, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000408', '80000000-0000-4000-8000-000000000307', 15, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -6, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -6, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000409', '80000000-0000-4000-8000-000000000308', 62, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -7, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -7, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000410', '80000000-0000-4000-8000-000000000309', 3, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -8, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -8, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000411', '80000000-0000-4000-8000-000000000310', 210, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -9, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -9, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000412', '80000000-0000-4000-8000-000000000311', 0, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -10, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -10, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000413', '80000000-0000-4000-8000-000000000312', 88, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -11, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -11, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000414', '80000000-0000-4000-8000-000000000313', 10, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -12, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -12, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000415', '80000000-0000-4000-8000-000000000314', 11, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -13, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -13, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000416', '80000000-0000-4000-8000-000000000315', 0, TIMESTAMPADD(MINUTE, 1, TIMESTAMPADD(DAY, -13, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 1, TIMESTAMPADD(DAY, -13, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000417', '80000000-0000-4000-8000-000000000317', 1, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -15, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -15, NOW())), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000418', '80000000-0000-4000-8000-000000000318', 20, TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -16, NOW())), 'admin_demo', TIMESTAMPADD(MINUTE, 0, TIMESTAMPADD(DAY, -16, NOW())), 'admin_demo', 0)
+ON DUPLICATE KEY UPDATE id = id;
+
+INSERT INTO product_images (id, product_id, img_url, created_at, created_by, updated_at, updated_by, deleted) VALUES
+  ('80000000-0000-4000-8000-000000000501', '80000000-0000-4000-8000-000000000201', 'https://placehold.co/800x800?text=Nike+1', TIMESTAMPADD(DAY, -1, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -1, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000502', '80000000-0000-4000-8000-000000000201', 'https://placehold.co/800x800?text=Nike+2', TIMESTAMPADD(DAY, -1, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -1, NOW()), 'admin_demo', 0),
+  ('80000000-0000-4000-8000-000000000503', '80000000-0000-4000-8000-000000000202', 'https://placehold.co/800x800?text=Sony+1', TIMESTAMPADD(DAY, -2, NOW()), 'admin_demo', TIMESTAMPADD(DAY, -2, NOW()), 'admin_demo', 0)
+ON DUPLICATE KEY UPDATE id = id;
+
+COMMIT;

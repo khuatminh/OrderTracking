@@ -1,0 +1,29 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/cart/checkout"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "itemIds": [
+        "{{cartItemId}}"
+      ],
+      "recipientName": "Khách Postman",
+      "recipientPhone": "0912345678",
+      "shippingAddress": "254 Nguyễn Văn Linh, Quận 7, TP. Hồ Chí Minh"
+    }
+auth:
+  type: basic
+  credentials:
+    username: "{{customerUser}}"
+    password: "{{customerPass}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 201", () => pm.response.to.have.status(201));
+      pm.collectionVariables.set("rejectOrderId", pm.response.json().data.id);
+    language: text/javascript
+order: 3000

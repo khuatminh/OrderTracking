@@ -1,0 +1,27 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/shipper/shipments/{{shipmentId}}/deliver"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: photo
+      src: photo-demo.jpg
+    - type: file
+      key: signature
+      src: signature-demo.png
+    - type: text
+      key: location
+      value: 254 Nguyễn Văn Linh, Quận 7
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      const data = body.data;
+
+      pm.test("Kiện và đơn đều DELIVERED", () => { pm.expect(data.status).to.eql("DELIVERED"); pm.expect(data.orderStatus).to.eql("DELIVERED"); });
+      pm.test("Có đường dẫn ảnh + chữ ký", () => { pm.expect(data.proofPhotoUrl).to.match(/\.jpg$/); pm.expect(data.signatureUrl).to.match(/\.png$/); });
+    language: text/javascript
+order: 11000

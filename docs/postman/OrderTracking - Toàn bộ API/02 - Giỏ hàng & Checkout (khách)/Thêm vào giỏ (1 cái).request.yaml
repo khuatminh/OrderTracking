@@ -1,0 +1,26 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/cart/items"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "productVariantId": "{{variantId}}",
+      "quantity": 1
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      const data = body.data;
+
+      const line = data.items.find(i => i.productVariantId === pm.collectionVariables.get("variantId"));
+      pm.test("Giỏ có dòng của biến thể vừa thêm", () => pm.expect(line).to.be.ok);
+      pm.collectionVariables.set("cartItemId", line.id);
+      pm.collectionVariables.set("lineQty", line.quantity);
+    language: text/javascript
+order: 2000

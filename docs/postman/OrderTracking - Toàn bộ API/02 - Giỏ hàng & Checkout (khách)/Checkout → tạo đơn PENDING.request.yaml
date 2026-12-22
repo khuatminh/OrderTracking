@@ -1,0 +1,30 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/cart/checkout"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "itemIds": [
+        "{{cartItemId}}"
+      ],
+      "recipientName": "Khách Postman",
+      "recipientPhone": "0912345678",
+      "shippingAddress": "254 Nguyễn Văn Linh, Quận 7, TP. Hồ Chí Minh"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 201", () => pm.response.to.have.status(201));
+      pm.test("meta.code = 201", () => pm.expect(pm.response.json().meta.code).to.eql(201));
+      const body = pm.response.json();
+      const data = body.data;
+
+      pm.test("Đơn PENDING", () => pm.expect(data.status).to.eql("PENDING"));
+      pm.collectionVariables.set("orderId", data.id);
+      console.log("Đơn mới:", data.id);
+    language: text/javascript
+order: 9000

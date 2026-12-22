@@ -1,0 +1,21 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/cart/items/{{cartItemId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "quantity": 1
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      const data = body.data;
+      pm.test("Số lượng = 1", () => pm.expect(data.items.find(i => i.id === pm.collectionVariables.get("cartItemId")).quantity).to.eql(1));
+    language: text/javascript
+order: 4000

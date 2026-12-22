@@ -1,0 +1,23 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "login": "{{shipperUser}}",
+      "password": "{{shipperPass}}",
+      "role": "SHIPPER"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      const data = body.data;
+      pm.test("Role SHIPPER", () => pm.expect(data.roles).to.include("SHIPPER"));
+    language: text/javascript
+order: 7000

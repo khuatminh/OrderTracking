@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/admin/orders/{{orderId}}/confirm"
+method: PATCH
+auth:
+  type: basic
+  credentials:
+    username: "{{customerUser}}"
+    password: "{{customerPass}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("HTTP 403", () => pm.response.to.have.status(403));
+    language: text/javascript
+order: 5000

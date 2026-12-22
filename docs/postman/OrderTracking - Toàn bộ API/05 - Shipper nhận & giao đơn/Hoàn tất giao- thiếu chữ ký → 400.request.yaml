@@ -1,0 +1,16 @@
+$kind: http-request
+name: "Hoàn tất giao: thiếu chữ ký → 400"
+description: ""
+url: "{{baseUrl}}/api/shipper/shipments/{{shipmentId}}/deliver"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: photo
+      src: photo-demo.jpg
+scripts:
+  - type: afterResponse
+    code: pm.test("HTTP 400", () => pm.response.to.have.status(400));
+    language: text/javascript
+order: 10000

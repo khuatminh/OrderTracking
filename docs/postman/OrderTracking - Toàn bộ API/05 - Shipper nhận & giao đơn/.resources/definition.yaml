@@ -1,0 +1,10 @@
+$kind: collection
+description: "Basic {{shipperUser}}. Request 'Hoàn tất giao' gửi 2 file: nếu Postman báo không thấy file, vào tab Body chọn lại photo-demo.jpg và signature-demo.png trong thư mục docs/postman."
+auth:
+  - id: 39821a1e-2046-4f1d-96ee-95ca66beebc1
+    type: basic
+    name: basic auth
+    credentials:
+      username: "{{shipperUser}}"
+      password: "{{shipperPass}}"
+order: 6000

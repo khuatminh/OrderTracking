@@ -1,0 +1,20 @@
+$kind: http-request
+name: Quên mật khẩu (email không tồn tại) → cùng câu trả lời
+description: ""
+url: "{{baseUrl}}/api/auth/forgot-password"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "khong-ton-tai@example.com"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      pm.test("Giống hệt câu trả lời với email có thật", () => pm.expect(pm.response.json().data.message).to.eql(pm.collectionVariables.get("forgotMessage")));
+    language: text/javascript
+order: 13000

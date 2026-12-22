@@ -1,0 +1,41 @@
+$kind: collection
+description: |-
+  Chạy theo thứ tự folder 00 → 10: các request tự truyền ID cho nhau qua biến collection (variantId → cartItemId → orderId → shipmentId). Có thể bấm Run collection để chạy hết, hoặc gửi từng request để xem. Cần dữ liệu từ seed-full.sql (mật khẩu chung Demo123!).
+
+  Lưu ý: folder 09 đổi mật khẩu thật của khach01. Mỗi lần chạy folder 02/07 tạo thêm đơn mới, folder 01 tạo thêm 1 tài khoản, folder 08 tạo thêm 1 sản phẩm.
+variables:
+  baseUrl: http://localhost:8081
+  customerUser: khach03
+  customerPass: Demo123!
+  customerPhone: "0983000003"
+  adminUser: admin01
+  adminPass: Demo123!
+  shipperUser: shipper01
+  shipper2User: shipper02
+  shipperPass: Demo123!
+  otherOrderId: a0000011-0000-4000-8000-000000000159
+  resetToken: demo-reset-khach01
+  newPassword: MoiMoi456
+  productId: ""
+  categoryId: ""
+  variantId: ""
+  cartItemId: ""
+  lineQty: ""
+  orderId: ""
+  shipmentId: ""
+  rejectOrderId: ""
+  stockBefore: ""
+  newEmail: ""
+  newPhone: ""
+  forgotMessage: ""
+  today: ""
+  newSku: ""
+  newProductId: ""
+  newProductVersion: ""
+auth:
+  - id: f57fc194-978d-49fc-840f-01f115479d86
+    type: basic
+    name: basic auth
+    credentials:
+      username: "{{customerUser}}"
+      password: "{{customerPass}}"

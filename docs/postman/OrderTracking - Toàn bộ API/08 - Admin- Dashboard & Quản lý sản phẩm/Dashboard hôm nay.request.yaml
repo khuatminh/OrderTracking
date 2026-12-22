@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/admin/dashboard/stats?from={{today}}&to={{today}}"
+method: GET
+scripts:
+  - type: beforeRequest
+    code: |-
+      const d = new Date(); const p = n => String(n).padStart(2, "0");
+      pm.collectionVariables.set("today", d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()));
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("HTTP 200", () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 2000

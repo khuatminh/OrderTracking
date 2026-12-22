@@ -1,0 +1,7 @@
+$kind: collection
+description: "Dùng token demo của khach01 trong seed-full.sql (còn hạn 1 ngày sau khi seed). Chạy xong, mật khẩu khach01 thành {{newPassword}}. Muốn thử lại: gọi forgot-password với khach01@example.com, lấy mã trong log app rồi dán vào biến resetToken."
+auth:
+  - id: ""
+    type: noauth
+    name: No Auth
+order: 10000

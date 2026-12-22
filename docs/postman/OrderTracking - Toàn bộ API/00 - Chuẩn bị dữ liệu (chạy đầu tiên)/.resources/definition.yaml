@@ -1,0 +1,10 @@
+$kind: collection
+description: Tự chọn 1 sản phẩm còn nhiều hàng và 1 biến thể của nó, lưu vào biến productId, categoryId, variantId để các request sau dùng. Chạy lại folder này nếu thêm vào giỏ báo hết hàng.
+auth:
+  - id: a25f96c0-96f4-4a99-860c-403b73ffd625
+    type: basic
+    name: basic auth
+    credentials:
+      username: "{{adminUser}}"
+      password: "{{adminPass}}"
+order: 1000

@@ -1,0 +1,18 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/admin/products?page=0&size=100"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      const data = body.data;
+
+      const picked = data.items.find(p => p.stockStatus === 'IN_STOCK' && p.stock >= 20) || data.items.find(p => p.stock > 0);
+      pm.test("Có sản phẩm còn hàng", () => pm.expect(picked).to.be.ok);
+      pm.collectionVariables.set("productId", picked.id);
+      pm.collectionVariables.set("categoryId", picked.categoryId);
+      console.log("Chọn sản phẩm:", picked.name, picked.id);
+    language: text/javascript
+order: 1000

@@ -1,0 +1,11 @@
+$kind: collection
+name: "08 - Admin: Dashboard & Quản lý sản phẩm"
+description: Basic {{adminUser}}.
+auth:
+  - id: a7d6e905-f9fd-48a8-85ae-40dd003ffe0f
+    type: basic
+    name: basic auth
+    credentials:
+      username: "{{adminUser}}"
+      password: "{{adminPass}}"
+order: 9000

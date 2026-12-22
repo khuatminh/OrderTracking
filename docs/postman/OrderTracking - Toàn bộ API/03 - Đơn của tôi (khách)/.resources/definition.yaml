@@ -1,0 +1,10 @@
+$kind: collection
+description: ""
+auth:
+  - id: 80d89ec2-1db2-4b19-8a78-716a3bd02031
+    type: basic
+    name: basic auth
+    credentials:
+      username: "{{customerUser}}"
+      password: "{{customerPass}}"
+order: 4000

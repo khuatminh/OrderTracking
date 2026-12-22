@@ -1,0 +1,10 @@
+$kind: collection
+description: Đăng nhập Basic bằng {{customerUser}}. Cần chạy folder 00 trước để có variantId.
+auth:
+  - id: 980fc0bc-5e91-4366-8ff5-f6c4d220be9a
+    type: basic
+    name: basic auth
+    credentials:
+      username: "{{customerUser}}"
+      password: "{{customerPass}}"
+order: 3000

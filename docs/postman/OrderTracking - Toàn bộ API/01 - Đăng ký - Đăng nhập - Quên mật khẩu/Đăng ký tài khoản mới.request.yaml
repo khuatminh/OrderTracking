@@ -1,0 +1,37 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Khách Postman",
+      "email": "{{newEmail}}",
+      "phone": "{{newPhone}}",
+      "dob": "2000-01-01",
+      "password": "Secret123"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      const n = Date.now().toString().slice(-8);
+      pm.collectionVariables.set("newEmail", "test" + n + "@example.com");
+      pm.collectionVariables.set("newPhone", "09" + n);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 201", () => pm.response.to.have.status(201));
+      pm.test("meta.code = 201", () => pm.expect(pm.response.json().meta.code).to.eql(201));
+      const body = pm.response.json();
+      const data = body.data;
+
+      pm.test("Username = email chữ thường, role USER", () => {
+        pm.expect(data.username).to.eql(pm.collectionVariables.get("newEmail"));
+        pm.expect(data.roles).to.eql(["USER"]);
+      });
+      pm.test("Không trả mật khẩu", () => pm.expect(data).to.not.have.property("password"));
+    language: text/javascript
+order: 1000

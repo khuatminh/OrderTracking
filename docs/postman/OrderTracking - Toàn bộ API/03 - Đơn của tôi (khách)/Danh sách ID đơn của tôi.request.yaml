@@ -1,0 +1,13 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/orders"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      const data = body.data;
+      pm.test("Có đơn vừa tạo", () => pm.expect(data).to.include(pm.collectionVariables.get("orderId")));
+    language: text/javascript
+order: 1000

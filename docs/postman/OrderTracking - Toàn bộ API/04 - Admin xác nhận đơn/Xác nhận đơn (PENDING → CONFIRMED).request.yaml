@@ -1,0 +1,13 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/admin/orders/{{orderId}}/confirm"
+method: PATCH
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      const data = body.data;
+      pm.test("CONFIRMED", () => pm.expect(data.status).to.eql("CONFIRMED"));
+    language: text/javascript
+order: 1000

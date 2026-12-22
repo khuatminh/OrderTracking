@@ -1,0 +1,20 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/cart/items"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "productVariantId": "{{variantId}}",
+      "quantity": 9000
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 409", () => pm.response.to.have.status(409));
+      pm.test("meta.code = 409001", () => pm.expect(pm.response.json().meta.code).to.eql(409001));
+    language: text/javascript
+order: 5000

@@ -75,6 +75,13 @@ class ShopFlowApiTests {
     }
 
     @Test
+    void plainHttpBehindProxyIsRedirectedToHttps() throws Exception {
+        mvc.perform(get("/api/categories").header("X-Forwarded-Proto", "http"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(header().string("Location", org.hamcrest.Matchers.startsWith("https://")));
+    }
+
+    @Test
     void publicCatalogNeedsNoLoginButReviewsDo() throws Exception {
         String productId = variant.getProduct().getId();
         mvc.perform(get("/api/categories")).andExpect(status().isOk());

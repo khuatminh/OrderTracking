@@ -36,6 +36,9 @@ public class SecurityConfig {
         };
 
         httpSecurity
+                // Sau proxy: request đến bằng HTTP thường thì chuyển sang HTTPS, tránh lộ Basic auth.
+                .redirectToHttps(https -> https.requestMatchers(
+                        request -> "http".equals(request.getHeader("X-Forwarded-Proto"))))
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(Customizer.withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

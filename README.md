@@ -56,7 +56,7 @@ stateDiagram-v2
 - **Sửa sản phẩm đồng thời:** optimistic locking (`@Version`), không ghi đè thay đổi của người khác.
 - **Webhook thanh toán:** kiểm chữ ký HMAC-SHA256 so sánh constant-time, đối chiếu số tiền, gửi lại nhiều lần không đổi kết quả.
 - **Bảo mật:** BCrypt, phân quyền theo vai trò, kiểm chủ sở hữu đơn, upload kiểm magic bytes, quên mật khẩu không tiết lộ email tồn tại.
-- **165 test tự động**, gồm test đồng thời cho checkout, xác nhận đơn, nhận đơn, đăng ký và SKU.
+- **166 test tự động**, gồm test đồng thời cho checkout, xác nhận đơn, nhận đơn, đăng ký và SKU.
 
 ## Chạy bằng Docker
 
@@ -161,7 +161,7 @@ erDiagram
 
 > **OrderTracking — Hệ thống đặt hàng & theo dõi giao vận** (Java 21, Spring Boot, MySQL, Docker, Cloudflare Tunnel) — https://order.khuatminh.com
 > - Thiết kế REST API (50+ endpoint) và CSDL 23 bảng cho ba vai trò khách hàng, admin, shipper.
-> - Chống bán vượt tồn kho và nhận trùng đơn bằng pessimistic/optimistic locking; kiểm chứng bằng test đồng thời (165 test tự động).
+> - Chống bán vượt tồn kho và nhận trùng đơn bằng pessimistic/optimistic locking; kiểm chứng bằng test đồng thời (166 test tự động).
 > - Tích hợp webhook thanh toán xác thực HMAC-SHA256 (idempotent) và job gửi email theo trạng thái đơn.
 > - Dựng giao diện responsive từ Figma bằng JavaScript thuần; đóng gói Docker multi-stage, triển khai trên Oracle Cloud ARM64.
 
